@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.str-chat__channel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, #c9e8c9, #b7e7bb);
+  height: 100%;
+}
+
+.str-chat__container {
+  max-width: 1200px;
+  width: 100%;
+  height: 80% !important;
+  margin: 0 auto !important;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.str-chat__list {
+  background-color: #ffffff;
+  padding: 12px;
+}
+
+.str-chat__list-notifications {
+  display: none;
+}
+
+.str-chat__message-input {
+  border-top: 1px solid #ddd;
+}
+
+/* ── Message text base ────────────────────────────────────────────────────── */
+.msg-text {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+  word-break: break-word;
+}
+
+/* ── Translation styles ───────────────────────────────────────────────────── */
+
+/* Wrapper for the translated + original block */
+.translation-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Translated text — primary, prominent */
+.translation-primary-text {
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 0 0 4px 0;
+  word-break: break-word;
+}
+
+/* Original text — secondary, smaller, muted */
+.translation-original-text {
+  font-size: 0.72rem;
+  opacity: 0.55;
+  font-style: italic;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  padding-top: 5px;
+  margin: 0;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+/* "Original:" label inside the muted line */
+.translation-original-label {
+  font-weight: 600;
+  font-style: normal;
+  opacity: 0.75;
+  margin-right: 2px;
+}
+
+/* Translating spinner text */
+.translation-loading-text {
+  font-size: 0.75rem;
+  opacity: 0.5;
+  font-style: italic;
+  margin: 4px 0 0 0;
+}
+
+/* ── Video call message ───────────────────────────────────────────────────── */
+.call-message-bubble {
+  padding: 2px 0;
+  min-width: 190px;
+}
+
+.call-message-label {
+  font-size: 0.875rem;
+  margin: 0 0 6px 0;
+  font-weight: 500;
+}
+
+/* ── Stream reaction selector — ensure it appears above other UI ─────────── */
+.str-chat__reaction-selector {
+  z-index: 100 !important;
+}
+
+.str-chat__message-reactions-container {
+  z-index: 50;
+}
+
+/* ── Message action menu — ensure it appears above other UI ──────────────── */
+.str-chat__message-actions-box {
+  z-index: 200 !important;
+}
+
+/* ── Pinned message highlight ────────────────────────────────────────────── */
+.str-chat__message--pinned .str-chat__message-inner {
+  border-left: 3px solid #6366f1;
+  padding-left: 6px;
+}
+
+/* ── Image & File attachment styles ──────────────────────────────────────── */
+
+/* Container holding one or more attachments */
+.chat-attachments {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 280px;
+}
+
+/* Image wrapper — controls size and shape */
+.chat-image-wrapper {
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #f0f0f0;
+  max-width: 280px;
+}
+
+/* The actual image */
+.chat-image {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: opacity 0.2s;
+}
+
+.chat-image:hover {
+  opacity: 0.92;
+}
+
+/* Error fallback when image fails to load */
+.chat-image-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 120px;
+  background: #f3f4f6;
+  border-radius: 12px;
+  border: 1px dashed #d1d5db;
+  color: #9ca3af;
+  font-size: 0.8rem;
+  gap: 6px;
+}
+
+/* Optional caption text shown below an image */
+.chat-image-caption {
+  margin-top: 4px !important;
+  font-size: 0.85rem;
+}
+
+/* File attachment link */
+.chat-file-attachment {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  font-size: 0.85rem;
+  transition: background 0.15s;
+  max-width: 260px;
+}
+
+.chat-file-attachment:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.chat-file-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.chat-file-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.chat-file-size {
+  font-size: 0.72rem;
+  opacity: 0.55;
+  flex-shrink: 0;
+}
